@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tourisia Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --accent: #00c6ff;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0,198,255,0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(121,40,202,0.08), transparent);
+    }
+
+    header { text-align: center; }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      background: linear-gradient(135deg, #00c6ff, #7928ca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; font-weight: 300; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      animation: fadeUp 0.5s ease both;
+    }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    input[type="number"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.65rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    input[type="number"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,198,255,0.12);
+    }
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.2rem;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.6rem;
+      align-items: end;
+    }
+    .swap-btn {
+      background: var(--border);
+      border: none;
+      border-radius: 50%;
+      color: var(--muted);
+      width: 36px; height: 36px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .swap-btn:hover { background: var(--accent); color: #fff; }
+
+    .btn {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #00c6ff, #7928ca);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover  { opacity: 0.88; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .result-box {
+      margin-top: 1.25rem;
+      background: rgba(0,198,255,0.06);
+      border: 1px solid rgba(0,198,255,0.2);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--accent);
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .result-box.error { color: #f97583; border-color: rgba(249,117,131,0.3); background: rgba(249,117,131,0.05); }
+    .placeholder { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+    .rate-note   { color: var(--muted); font-size: 0.72rem; font-weight: 400; }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tourisia Tools</h1>
+    <p>Currency conversion &amp; language translation for travellers</p>
+  </header>
+
+  <!-- ── CURRENCY CONVERTER ── -->
+  <div class="card">
+    <div class="card-title">💱 Currency Converter</div>
+
+    <label>Amount</label>
+    <input type="number" id="amount" placeholder="Enter amount" min="0" step="any" />
+
+    <label style="margin-top:1rem">From / To</label>
+    <div class="row-2">
+      <select id="fromCurrency"></select>
+      <button class="swap-btn" onclick="swapCurrencies()" title="Swap">⇄</button>
+      <select id="toCurrency"></select>
+    </div>
+
+    <button class="btn" id="convertBtn" onclick="convertCurrency()">Convert</button>
+    <div class="result-box" id="currencyResult">
+      <span class="placeholder">Result will appear here</span>
+    </div>
+  </div>
+
+  <!-- ── LANGUAGE TRANSLATOR ── -->
+  <div class="card">
+    <div class="card-title">🌐 Language Translator</div>
+
+    <label>Source Language</label>
+    <select id="sourceLang">
+      <option value="en">English</option>
+      <option value="ta">Tamil</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+      <option value="hi">Hindi</option>
+      <option value="de">German</option>
+      <option value="ja">Japanese</option>
+      <option value="ar">Arabic</option>
+      <option value="zh">Chinese</option>
+    </select>
+
+    <label>Target Language</label>
+    <select id="targetLang">
+      <option value="ta">Tamil</option>
+      <option value="en">English</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+      <option value="hi">Hindi</option>
+      <option value="de">German</option>
+      <option value="ja">Japanese</option>
+      <option value="ar">Arabic</option>
+      <option value="zh">Chinese</option>
+    </select>
+
+    <label>Text to Translate</label>
+    <textarea id="inputText" placeholder="Enter text here…"></textarea>
+
+    <button class="btn" id="translateBtn" onclick="translateText()">Translate</button>
+
+    <label>Translation</label>
+    <textarea id="outputText" placeholder="Translation will appear here…" readonly></textarea>
+  </div>
+
+  <script>
+    // ── CURRENCY SETUP ──
+    const currencies = [
+      "USD","EUR","INR","GBP","JPY","AUD","CAD","SGD",
+      "CHF","CNY","HKD","MXN","BRL","SEK","NOK","NZD",
+      "TRY","ZAR","AED","THB"
+    ];
+    const fromSel = document.getElementById("fromCurrency");
+    const toSel   = document.getElementById("toCurrency");
+
+    currencies.forEach(c => {
+      fromSel.innerHTML += `<option value="${c}">${c}</option>`;
+      toSel.innerHTML   += `<option value="${c}">${c}</option>`;
+    });
+    toSel.value = "INR";
+
+    function swapCurrencies() {
+      [fromSel.value, toSel.value] = [toSel.value, fromSel.value];
+    }
+
+    // Tries 4 different free APIs — first success wins
+    async function fetchRate(from, to) {
+      const f = from.toLowerCase();
+      const t = to.toLowerCase();
+
+      // 1. Fawazahmed0 via jsDelivr
+      try {
+        const r = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${f}.min.json`);
+        if (r.ok) { const d = await r.json(); if (d[f]?.[t]) return d[f][t]; }
+      } catch(_) {}
+
+      // 2. Same API, pages.dev mirror
+      try {
+        const r = await fetch(`https://latest.currency-api.pages.dev/v1/currencies/${f}.min.json`);
+        if (r.ok) { const d = await r.json(); if (d[f]?.[t]) return d[f][t]; }
+      } catch(_) {}
+
+      // 3. exchangerate-api.com (free, no key)
+      try {
+        const r = await fetch(`https://api.exchangerate-api.com/v4/latest/${from}`);
+        if (r.ok) { const d = await r.json(); if (d.rates?.[to]) return d.rates[to]; }
+      } catch(_) {}
+
+      // 4. frankfurter.app (ECB data, no key — doesn't support all currencies)
+      try {
+        const r = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
+        if (r.ok) { const d = await r.json(); if (d.rates?.[to]) return d.rates[to]; }
+      } catch(_) {}
+
+      return null;
+    }
+
+    async function convertCurrency() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const from   = fromSel.value;
+      const to     = toSel.value;
+      const box    = document.getElementById("currencyResult");
+      const btn    = document.getElementById("convertBtn");
+
+      if (!amount || isNaN(amount) || amount <= 0) {
+        box.className = "result-box error";
+        box.innerHTML = "Please enter a valid amount.";
+        return;
+      }
+      if (from === to) {
+        box.className = "result-box";
+        box.innerHTML = `<span>${amount.toLocaleString()} <strong>${from}</strong> = ${amount.toLocaleString()} <strong>${to}</strong></span>`;
+        return;
+      }
+
+      btn.disabled    = true;
+      btn.innerHTML   = '<span class="spinner"></span>';
+      box.className   = "result-box";
+      box.innerHTML   = '<span class="placeholder">Fetching live rates…</span>';
+
+      const rate = await fetchRate(from, to);
+
+      if (rate) {
+        const converted = (amount * rate).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        const rateStr   = rate.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+        box.className   = "result-box";
+        box.innerHTML   = `<span>${amount.toLocaleString()} <strong>${from}</strong> = ${converted} <strong>${to}</strong></span>
+                           <span class="rate-note">Rate: 1 ${from} = ${rateStr} ${to}</span>`;
+      } else {
+        box.className = "result-box error";
+        box.innerHTML = "All rate APIs failed. Please check your internet connection and try again.";
+      }
+
+      btn.disabled    = false;
+      btn.textContent = "Convert";
+    }
+
+    document.getElementById("amount").addEventListener("keydown", e => {
+      if (e.key === "Enter") convertCurrency();
+    });
+
+    // ── TRANSLATOR ──
+    async function translateText() {
+      const text   = document.getElementById("inputText").value.trim();
+      const source = document.getElementById("sourceLang").value;
+      const target = document.getElementById("targetLang").value;
+      const output = document.getElementById("outputText");
+      const btn    = document.getElementById("translateBtn");
+
+      if (!text) { output.value = "Please enter text to translate."; return; }
+      if (source === target) { output.value = text; return; }
+
+      btn.disabled  = true;
+      btn.innerHTML = '<span class="spinner"></span>';
+      output.value  = "Translating...";
+
+      let translated = null;
+
+      // API 1: MyMemory — use URLSearchParams so | is encoded correctly
+      try {
+        const params = new URLSearchParams({ q: text.slice(0, 500), langpair: source + "|" + target });
+        const res = await fetch("https://api.mymemory.translated.net/get?" + params.toString());
+        if (res.ok) {
+          const d = await res.json();
+          if (d.responseStatus === 200 && d.responseData && d.responseData.translatedText) {
+            translated = d.responseData.translatedText;
+          }
+        }
+      } catch(e) {}
+
+      // API 2: Lingva.ml (open-source Google Translate proxy, no key)
+      if (!translated) {
+        try {
+          const res = await fetch("https://lingva.ml/api/v1/" + source + "/" + target + "/" + encodeURIComponent(text));
+          if (res.ok) {
+            const d = await res.json();
+            if (d.translation) translated = d.translation;
+          }
+        } catch(e) {}
+      }
+
+      // API 3: Lingva alternate instance
+      if (!translated) {
+        try {
+          const res = await fetch("https://translate.plausibility.cloud/api/v1/" + source + "/" + target + "/" + encodeURIComponent(text));
+          if (res.ok) {
+            const d = await res.json();
+            if (d.translation) translated = d.translation;
+          }
+        } catch(e) {}
+      }
+
+      // API 4: Apertium (open-source, supports many lang pairs)
+      if (!translated) {
+        try {
+          const params = new URLSearchParams({ q: text, langpair: source + "|" + target, markUnknown: "no" });
+          const res = await fetch("https://www.apertium.org/apy/translate?" + params.toString());
+          if (res.ok) {
+            const d = await res.json();
+            if (d.responseData && d.responseData.translatedText) translated = d.responseData.translatedText;
+          }
+        } catch(e) {}
+      }
+
+      output.value    = translated || "Translation failed. Please try again or check your internet connection.";
+      btn.disabled    = false;
+      btn.textContent = "Translate";
+    }
+    </script>
+
+</body>
+</html>

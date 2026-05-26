@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourisia</title>
+    <link rel="stylesheet" href="style2.css">
+    <script src="chat.js"></script>
+    <script src="chat.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Tourisia</h1>
+    <p>Explore. Dream. Discover. Inspire.</p>
+  </header>
+
+ <!--<button id="darkToggle">🌙 Dark Mode</button>
+  <style>
+     body {
+  transition: background 0.3s, color 0.3s;
+}
+
+body[data-theme="light"] {
+  background: #ffffff;
+  color: #222;
+}
+
+body[data-theme="dark"] {
+  background: #121212;
+  color: #eee;
+}
+
+button#darkToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 8px 12px;
+  background: transparent;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 9999;
+}
+  </style>
+
+<script>
+  const toggleBtn = document.getElementById('darkToggle');
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  document.body.setAttribute('data-theme', currentTheme);
+
+  toggleBtn.onclick = () => {
+    const newTheme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    toggleBtn.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+  };
+
+  // Optional: update button label on load
+  toggleBtn.textContent = currentTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+</script>-->
+  
+
+ <div class="slide-menu-container">
+  <button class="slide-menu-btn" onclick="toggleSlideMenu()">☰</button>
+  <div id="slideMenu" class="slide-menu">
+    <b><a href="index.html">Home</a>
+    <a href="weather.html">weather</a>
+    <a href="tools.html">tools</a>
+    
+    <a href="https://www.google.com/maps/@11.503042,77.286267,14.75z?entry=ttu&g_ep=EgoyMDI1MTExMi4wIKXMDSoASAFQAw%3D%3D">map</a>
+    <a href="emergency.html">emergency</a>
+    <a href="chat.html">AI</a>
+    <a href="sign.html">log in</a></b>
+  </div>
+</div>
+
+
+
+<script>
+
+  function openPlanModal(place){
+
+    document.getElementById('planModal')
+    .style.display='flex';
+
+    document.getElementById('planPlace')
+    .value=place;
+  }
+
+  function closePlanModal(){
+
+    document.getElementById('planModal')
+    .style.display='none';
+
+    document.getElementById('planMessage')
+    .style.display='none';
+  }
+
+  function confirmPlan(){
+
+    document.getElementById('planMessage')
+    .style.display='block';
+
+    setTimeout(()=>{
+
+      closePlanModal();
+
+    },2000);
+  }
+
+</script>
+<style>
+  .slide-menu-container {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.slide-menu-btn {
+  background: transparent;
+  color: black;
+  border: 2px solid white;
+  padding: 10px 16px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  transition: background 0.3s ease;
+  border: none;
+}
+
+.slide-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.slide-menu {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 200px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+.slide-menu a {
+  display: block;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.slide-menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+</style>
+<script>
+  function toggleSlideMenu() {
+  const menu = document.getElementById('slideMenu');
+  menu.style.left = menu.style.left === '0px' ? '-220px' : '0px';
+}
+</script>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Destinations.html">Destinations</a>
+    <a href="Hotels.html">Hotels</a>
+    <a href="map.html">Transport</a>
+    <a href="Contact.html">Contact</a>
+    
+  </nav>
+
+  <div class="marquee">
+    <div class="marquee-text">
+      ✨ “Travel isn’t always pretty. It isn’t always comfortable. But it changes you.” — Anthony Bourdain ✨
+    </div>
+  </div>
+  
+
+  <div class="hero">
+    🌍 Your journey begins here...
+  </div>
+
+  <section class="section">
+    <h2>Top Destinations</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="parise.jpeg" alt="Paris">
+        <div class="card-content">
+          <h3>Paris, France</h3>
+          <p>The city of lights, romance, and timeless charm.</p>
+        </div>
+      
+      </div>
+      
+      <div class="card">
+        <img src="alphes.jpeg" alt="Swiss Alps">
+        <div class="card-content">
+          <h3>Swiss Alps</h3>
+          <p>Snowy peaks, scenic trains, and alpine adventures.</p>
+        </div>
+      </div>
+      
+      <div class="card" id="mall">
+        <img src="pexels-asad-photo-maldives-1483053-1200x725.jpg" alt="Maldives">
+        <div class="card-content">
+          <h3>Maldives</h3>
+          <p>Turquoise waters and overwater bungalows await.</p>
+        </div>
+      
+      </div><!--<a id="butt" href="chat.html">bot</a>-->
+    </div>
+    </section>
+
+      <!-- <a href="chat.html" class="chatbot-toggle" onclick="toggleChat(); return false;">......</a>-->
+  
+
+
+
+
+<div id="travelbot-toggle">🤖</div>
+
+<div id="travelbot-panel" style="display:none; flex-direction:column; width:300px; background:white; border-radius:10px; padding:10px; position:fixed; bottom:20px; right:20px; box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+  <div class="travelbot-header" style="font-weight:bold; margin-bottom:10px;">Travel Assistant 🌍</div>
+
+  <div class="travelbot-body" id="travelbot-body" 
+       style="height:200px; overflow-y:auto; border:1px solid #ddd; padding:10px; border-radius:5px;">
+    <div class="bot-msg">Welcome! Where would you like to travel?</div>
+  </div>
+
+  <div class="travelbot-input" style="margin-top:10px; display:flex; gap:5px;">
+    <input id="travelbot-text" type="text" style="flex:1; padding:8px;"
+           onkeydown="if(event.key==='Enter') sendTravelBot()">
+    <button onclick="sendTravelBot()" style="padding:8px;">Send</button>
+  </div>
+</div>
+
+
+
+<style>
+  #travelbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(to right, #00b4db, #0083b0);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  #travelbot-panel {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    z-index: 9998;
+    overflow: hidden;
+    margin-bottom: 60px;
+    margin-right: 40px;
+  }
+
+  .travelbot-header {
+   background: linear-gradient(to right, #00b4db, #0083b0);
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .travelbot-body {
+    padding: 16px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+
+  .travelbot-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+  }
+
+  .travelbot-input input {
+    flex: 1;
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .travelbot-input button {
+    background: #00b4db;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-left: 6px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .bot-msg {
+    background: #f0f0f0;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+  }
+
+  .user-msg {
+    background: #d0f0ff;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    text-align: right;
+  }
+</style>
+<script src="ch.js"></script>
+
+  <footer id="foot">
+    <p>&copy; 2025 TravelEase. All rights reserved.</p>
+  </footer>
+
+
+</body>
+</html>

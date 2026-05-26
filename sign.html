@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourisia — Sign In</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0083b0 0%, #00b4db 50%, #48cae4 100%);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+    }
+
+    .logo { text-align: center; margin-bottom: 32px; }
+    .logo h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #0083b0; }
+    .logo p  { font-size: 0.85rem; color: #888; margin-top: 4px; }
+
+    .tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 28px; }
+    .tab  {
+      flex: 1; padding: 10px; text-align: center; cursor: pointer;
+      font-weight: 500; color: #aaa; transition: all 0.2s;
+    }
+    .tab.active { color: #0083b0; border-bottom: 2px solid #0083b0; margin-bottom: -2px; }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 0.82rem; font-weight: 500; color: #555; margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid #ddd; border-radius: 10px;
+      font-size: 0.95rem; font-family: inherit;
+      outline: none; transition: border 0.2s;
+    }
+    input:focus { border-color: #00b4db; }
+
+    button[type="submit"] {
+      width: 100%; padding: 13px;
+      background: linear-gradient(to right, #0083b0, #00b4db);
+      color: white; border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 500; cursor: pointer;
+      margin-top: 6px; transition: opacity 0.2s;
+    }
+    button[type="submit"]:hover { opacity: 0.9; }
+
+    .msg {
+      text-align: center; margin-top: 14px;
+      font-size: 0.9rem; padding: 10px; border-radius: 8px;
+    }
+    .msg.success { background: #e8f8f0; color: #1a7a4a; }
+    .msg.error   { background: #fdecea; color: #c0392b; }
+
+    .back { text-align: center; margin-top: 20px; }
+    .back a { color: #0083b0; font-size: 0.88rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <h1>Tourisia</h1>
+    <p>Explore. Dream. Discover. Inspire.</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('login')">Sign In</div>
+    <div class="tab"        onclick="switchTab('register')">Register</div>
+  </div>
+
+  <!-- Login -->
+  <div id="loginForm">
+    <div class="form-group">
+      <label>Email</label>
+      <input id="l-email" type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="l-pass" type="password" placeholder="••••••••">
+    </div>
+    <button type="submit" onclick="doLogin()">Sign In →</button>
+    <div id="loginMsg" class="msg" style="display:none"></div>
+  </div>
+
+  <!-- Register -->
+  <div id="registerForm" style="display:none">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input id="r-name" type="text" placeholder="John Doe">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input id="r-email" type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="r-pass" type="password" placeholder="Min. 6 characters">
+    </div>
+    <button type="submit" onclick="doRegister()">Create Account →</button>
+    <div id="registerMsg" class="msg" style="display:none"></div>
+  </div>
+
+  <div class="back"><a href="index.html">← Back to Home</a></div>
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+function switchTab(tab) {
+  document.getElementById("loginForm").style.display    = tab === "login"    ? "block" : "none";
+  document.getElementById("registerForm").style.display = tab === "register" ? "block" : "none";
+  document.querySelectorAll(".tab").forEach((t, i) => {
+    t.classList.toggle("active", (tab === "login" && i === 0) || (tab === "register" && i === 1));
+  });
+}
+
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = `msg ${type}`;
+  el.style.display = "block";
+}
+
+async function doLogin() {
+  const email    = document.getElementById("l-email").value.trim();
+  const password = document.getElementById("l-pass").value;
+  try {
+    const res  = await fetch(`${API}/auth/login`, {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) { showMsg("loginMsg", data.error, "error"); return; }
+    showMsg("loginMsg", `Welcome back, ${data.user.name}! Redirecting…`, "success");
+    setTimeout(() => window.location.href = "index.html", 1200);
+  } catch { showMsg("loginMsg", "Server unreachable. Is the backend running?", "error"); }
+}
+
+async function doRegister() {
+  const name     = document.getElementById("r-name").value.trim();
+  const email    = document.getElementById("r-email").value.trim();
+  const password = document.getElementById("r-pass").value;
+  try {
+    const res  = await fetch(`${API}/auth/register`, {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) { showMsg("registerMsg", data.error, "error"); return; }
+    showMsg("registerMsg", `Account created! Welcome, ${data.user.name}!`, "success");
+    setTimeout(() => window.location.href = "index.html", 1200);
+  } catch { showMsg("registerMsg", "Server unreachable. Is the backend running?", "error"); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotels & Stays – Tourisia</title>
+  <link rel="stylesheet" href="style2.css" />
+
+  <style>
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: #005fcc; color: #fff;
+      padding: .4rem 1rem; border-radius: 0 0 6px 6px;
+      font-weight: 600; z-index: 99999; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Global focus ring ── */
+    a:focus-visible, button:focus-visible,
+    input:focus-visible, select:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+
+    /* ── Slide menu (original styles preserved) ── */
+    .slide-menu-container { position: fixed; top: 15px; left: 20px; z-index: 1000; }
+    .slide-menu-btn {
+      background: transparent; color: black; padding: 10px 16px;
+      font-size: 20px; border-radius: 8px; cursor: pointer;
+      transition: background 0.3s ease; border: none;
+    }
+    .slide-menu-btn:hover { background: rgba(255,255,255,0.1); }
+    .slide-menu-btn:focus-visible { outline: 3px solid #005fcc; outline-offset: 3px; }
+    .slide-menu {
+      position: fixed; top: 0; left: -220px; width: 200px; height: 100%;
+      background: rgba(255,255,255,0.05); backdrop-filter: blur(8px);
+      box-shadow: 4px 0 12px rgba(0,0,0,0.2); padding-top: 60px;
+      transition: left 0.3s ease; z-index: 999;
+    }
+    .slide-menu a {
+      display: block; padding: 12px 20px; color: white;
+      text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .slide-menu a:hover { background: rgba(255,255,255,0.1); }
+    .slide-menu a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; background: rgba(255,255,255,0.15); }
+
+    /* ── Section label for city groups ── */
+    .city-label {
+      width: 100%;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0083b0;
+      padding: 18px 10px 6px;
+      border-bottom: 2px solid #b3e0f5;
+      margin-bottom: 4px;
+      letter-spacing: .03em;
+      grid-column: 1 / -1;
+    }
+
+    /* ── Book Now button (same as original inline style but classed) ── */
+    .book-btn {
+      background: linear-gradient(to right, #0083b0, #00b4db);
+      color: white; border: none; padding: 10px 20px;
+      border-radius: 5px; cursor: pointer; margin-top: 10px;
+      font-weight: bold; width: 100%; font-size: 1rem;
+    }
+    .book-btn:hover { opacity: .9; }
+    .book-btn:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+
+    /* ── Booking modal overlay ── */
+    #bookingModal {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75);
+      z-index: 10000; justify-content: center; align-items: center;
+    }
+    #bookingModal.open { display: flex; }
+    .modal-box {
+      background: white; padding: 30px; border-radius: 10px;
+      max-width: 420px; width: 90%; color: #333;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box h2 { margin-bottom: 6px; }
+    .modal-field { margin-bottom: 15px; }
+    .modal-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+    .modal-field input, .modal-field select {
+      width: 100%; padding: 8px; border: 1.5px solid #ccc;
+      border-radius: 5px; font-size: 1rem;
+    }
+    .price-summary {
+      background: #f0f8ff; padding: 10px; border-radius: 5px; margin-bottom: 15px;
+    }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-confirm {
+      flex: 1; background: #0083b0; color: white; border: none;
+      padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;
+    }
+    .btn-confirm:hover { background: #006a8e; }
+    .btn-confirm:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+    .btn-cancel-modal {
+      flex: 1; background: #ccc; border: none;
+      padding: 12px; border-radius: 5px; cursor: pointer; font-size: 1rem;
+    }
+    .btn-cancel-modal:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+    #bookingMessage { margin-top: 15px; text-align: center; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip navigation -->
+  <a class="skip-link" href="#hotel-grid">Skip to hotels</a>
+
+  <header>
+    <h1>🏨 Find Your Perfect Stay</h1>
+    <p>Browse handpicked hotels for comfort, charm, and convenience.</p>
+  </header>
+
+  <!-- ── SLIDE MENU ── -->
+  <div class="slide-menu-container">
+    <button
+      class="slide-menu-btn"
+      id="menuToggle"
+      aria-controls="slideMenu"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+      onclick="toggleSlideMenu()"
+    >☰</button>
+    <nav id="slideMenu" class="slide-menu" aria-label="Side navigation">
+      <b>
+        <a href="index.html">Home</a>
+        <a href="weather.html">weather</a>
+        <a href="tools.html">tools</a>
+        <a href="https://www.google.com/maps/@11.503042,77.286267,14.75z?entry=ttu&g_ep=EgoyMDI1MTExMi4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank" rel="noopener noreferrer">
+          map <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">(opens in new tab)</span>
+        </a>
+        <a href="emergency.html">emergency</a>
+        <a href="chat.html">AI</a>
+        <a href="sign.html">log in</a>
+        
+      </b>
+    </nav>
+  </div>
+
+  <!-- ── TOP NAV ── -->
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="Destinations.html">Destinations</a>
+    <a href="Hotels.html" aria-current="page">Hotels</a>
+    <a href="map.html">Transport</a>
+    <a href="Contact.html">Contact</a>
+    
+  </nav>
+
+  <!-- ── LOGIN STATUS BANNER (injected by JS) ── -->
+  <div id="loginBanner" role="status" aria-live="polite"></div>
+
+  <!-- ── BOOKING MODAL ── -->
+  <div
+    id="bookingModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalPrice"
+  >
+    <div class="modal-box">
+      <h2 id="modalTitle">Book Your Stay</h2>
+      <h3 id="modalHotelName" style="color:#0083b0; margin-bottom:4px;"></h3>
+      <p id="modalPrice" style="font-weight:bold; margin-bottom:16px;"></p>
+
+      <form id="bookingForm" novalidate aria-label="Booking form">
+        <input type="hidden" id="hotelId" />
+
+        <div class="modal-field">
+          <label for="checkIn">Check-in Date <span aria-hidden="true" style="color:#c0392b">*</span></label>
+          <input type="date" id="checkIn" required aria-required="true" aria-describedby="checkIn-err" />
+          <span id="checkIn-err" style="color:#c0392b;font-size:.82rem;display:none;" role="alert"></span>
+        </div>
+
+        <div class="modal-field">
+          <label for="checkOut">Check-out Date <span aria-hidden="true" style="color:#c0392b">*</span></label>
+          <input type="date" id="checkOut" required aria-required="true" aria-describedby="checkOut-err" />
+          <span id="checkOut-err" style="color:#c0392b;font-size:.82rem;display:none;" role="alert"></span>
+        </div>
+
+        <div class="modal-field">
+          <label for="guests">Number of Guests</label>
+          <input type="number" id="guests" min="1" max="20" value="2" aria-required="true" />
+        </div>
+
+        <div class="price-summary" aria-live="polite" aria-atomic="true">
+          <strong>Total Nights:</strong> <span id="nightCount">0</span><br />
+          <strong>Total Price:</strong> ₹<span id="totalPrice">0</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-confirm">Confirm Booking</button>
+          <button type="button" class="btn-cancel-modal" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+
+      <div
+        id="bookingMessage"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </div>
+  </div>
+
+  <!-- ── HOTEL GRID ── -->
+  <section class="hotel-grid" id="hotel-grid" aria-label="Hotel listings">
+
+    <!-- ══ INDIA ══ -->
+    <h2 class="city-label">🇮🇳 India</h2>
+
+    <div class="hotel-card" data-hotel-id="1" data-price="8500">
+      <img src="286275_16101111340047610717.jpg" alt="Ocean View Resort, India" />
+      <h3>Ocean View Resort</h3>
+      <p>Beachfront luxury with stunning sunsets.</p>
+      <span>₹8,500/night</span>
+      <a href="https://www.agoda.com/en-in/pages/agoda/default/DestinationSearchResult.aspx?selectedproperty=528844&city=17389&hid=528844&site_id=1955379&tag=38d543b3-8c6b-4e99-9d5d-e3662d7e58f5&msclkid=b18b1d8bdf5b14523f96779fa18a0d47&utm_source=bing&utm_medium=cpc&utm_campaign=IND%7CEN%7CEN%7CINT_285&utm_term=Ocean+View+Resort&utm_content=IND%7CEN%7CEN%7CINT%7CGeneral%7CNA_MPB%7CHN%3AOcean+View+Resort_528844%7CNUM001&ds=k3zSxAy5v2jlsBws"
+   target="_blank"
+   class="book-btn"
+   
+   style="
+   
+   text-align:center;">
+
+   🌐 Book Officially
+
+</a>
+  
+    </div>
+
+    <div class="hotel-card" data-hotel-id="2" data-price="6200">
+      <img src="mountain-resort-infinity-pool-lush-landscape-tranquil-escape-368287099.webp" alt="Mountain Escape Lodge, India" />
+      <h3>Mountain Escape Lodge</h3>
+      <p>Peaceful retreat in the hills.</p>
+      <span>₹6,200/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="3" data-price="5400">
+      <img src="taj-hotel-mumbai-taj-hotel-mumbai-sky-building-night-starts-light-182981262.webp" alt="City Lights Hotel, Mumbai" />
+      <h3>City Lights Hotel</h3>
+      <p>Modern comfort in the heart of Mumbai.</p>
+      <span>₹5,400/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="4" data-price="3200">
+      <img src="forest heaven.jpg" alt="Forest Haven Lodge, Nilgiri Hills" />
+      <h3>Forest Haven Lodge</h3>
+      <p>Eco-friendly escape in the Nilgiri hills.</p>
+      <span>₹3,200/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="5" data-price="4000">
+      <img src="Lakeview Serenity Resort.webp" alt="Lakeview Serenity Resort" />
+      <h3>Lakeview Serenity Resort</h3>
+      <p>Peaceful lakeside retreat with sunrise views.</p>
+      <span>₹4,000/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="6" data-price="2800">
+      <img src="Desert Dream Camp.webp" alt="Desert Dream Camp, Jaisalmer" />
+      <h3>Desert Dream Camp</h3>
+      <p>Starry nights and camel rides in Jaisalmer.</p>
+      <span>₹2,800/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="7" data-price="3000">
+      <img src="Heritage Haven Homestay.jpg" alt="Heritage Haven Homestay, Pondicherry" />
+      <h3>Heritage Haven Homestay</h3>
+      <p>Traditional charm in Pondicherry's French Quarter.</p>
+      <span>₹3,000/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="8" data-price="4500">
+      <img src="beach bliss.jpeg" alt="Beach Bliss Retreat, Goa" />
+      <h3>Beach Bliss Retreat</h3>
+      <p>Ocean breeze and tropical tranquility in Goa.</p>
+      <span>₹4,500/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="9" data-price="5800">
+      <img src="Royal Palace Inn.jpeg" alt="Royal Palace Inn, Jaipur" />
+      <h3>Royal Palace Inn</h3>
+      <p>Live like royalty near Jaipur's majestic forts.</p>
+      <span>₹5,800/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="10" data-price="4200">
+      <img src="Urban Oasis Hotel.webp" alt="Urban Oasis Hotel, Bengaluru" />
+      <h3>Urban Oasis Hotel</h3>
+      <p>Stylish stays in the heart of Bengaluru.</p>
+      <span>₹4,200/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="11" data-price="3700">
+      <img src="Coastal Calm Inn.jpeg" alt="Coastal Calm Inn, Kovalam Beach" />
+      <h3>Coastal Calm Inn</h3>
+      <p>Relaxing vibes near Kovalam Beach.</p>
+      <span>₹3,700/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="12" data-price="4800">
+      <img src="Hilltop Haven Resort.jpg" alt="Hilltop Haven Resort, Ooty" />
+      <h3>Hilltop Haven Resort</h3>
+      <p>Panoramic views and cool breezes in Ooty.</p>
+      <span>₹4,800/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="13" data-price="6000">
+      <img src="Sunset Villa Retreat.webp" alt="Sunset Villa Retreat, Kerala" />
+      <h3>Sunset Villa Retreat</h3>
+      <p>Private villas with golden hour views in Kerala.</p>
+      <span>₹6,000/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="14" data-price="3400">
+      <img src="tropical-garden-homestay-phuquoc-vntrip1.jpg" alt="Garden Glow Homestay, Munnar" />
+      <h3>Garden Glow Homestay</h3>
+      <p>Floral charm and cozy rooms in Munnar.</p>
+      <span>₹3,400/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="15" data-price="3900">
+      <img src="Misty Meadows Inn.webp" alt="Misty Meadows Inn" />
+      <h3>Misty Meadows Inn</h3>
+      <p>Charming hillside escape with morning mist and cozy cottages.</p>
+      <span>₹3,900/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <!-- ══ PARIS ══ -->
+    <h2 class="city-label">🇫🇷 Paris, France</h2>
+
+    <div class="hotel-card" data-hotel-id="16" data-price="18500">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Le Grand Eiffel Hotel, Paris" />
+      <h3>Le Grand Eiffel Hotel</h3>
+      <p>Iconic views of the Eiffel Tower from your private balcony.</p>
+      <span>₹18,500/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="17" data-price="14200">
+      <img src="https://images.unsplash.com/photo-1549294413-26f195200c16?w=600&q=80" alt="Montmartre Maison, Paris" />
+      <h3>Montmartre Maison</h3>
+      <p>Bohemian charm in the artistic heart of Paris.</p>
+      <span>₹14,200/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="18" data-price="22000">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="Champs-Élysées Luxury Suites, Paris" />
+      <h3>Champs-Élysées Luxury Suites</h3>
+      <p>Opulent suites steps from the world's most famous avenue.</p>
+      <span>₹22,000/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <!-- ══ LONDON ══ -->
+    <h2 class="city-label">🇬🇧 London, United Kingdom</h2>
+
+    <div class="hotel-card" data-hotel-id="19" data-price="16800">
+      <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80" alt="Thames View Grand Hotel, London" />
+      <h3>Thames View Grand Hotel</h3>
+      <p>Elegant rooms overlooking the River Thames and Tower Bridge.</p>
+      <span>₹16,800/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="20" data-price="12500">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Kensington Court Boutique, London" />
+      <h3>Kensington Court Boutique</h3>
+      <p>Victorian charm meets modern comfort near Hyde Park.</p>
+      <span>₹12,500/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="21" data-price="19500">
+      <img src="https://images.unsplash.com/photo-1529290130-4ca3753253ae?w=600&q=80" alt="Mayfair Palace Hotel, London" />
+      <h3>Mayfair Palace Hotel</h3>
+      <p>Prestigious address in London's most exclusive neighbourhood.</p>
+      <span>₹19,500/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <!-- ══ TOKYO ══ -->
+    <h2 class="city-label">🇯🇵 Tokyo, Japan</h2>
+
+    <div class="hotel-card" data-hotel-id="22" data-price="13200">
+      <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Shinjuku Skyline Hotel, Tokyo" />
+      <h3>Shinjuku Skyline Hotel</h3>
+      <p>Dazzling city panoramas from the neon heart of Tokyo.</p>
+      <span>₹13,200/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="23" data-price="9800">
+      <img src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?w=600&q=80" alt="Asakusa Zen Ryokan, Tokyo" />
+      <h3>Asakusa Zen Ryokan</h3>
+      <p>Authentic Japanese ryokan experience near Senso-ji Temple.</p>
+      <span>₹9,800/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="24" data-price="17400">
+      <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=600&q=80" alt="Shibuya Crossing Suites, Tokyo" />
+      <h3>Shibuya Crossing Suites</h3>
+      <p>Front-row seats to the world's busiest intersection.</p>
+      <span>₹17,400/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <!-- ══ DUBAI ══ -->
+    <h2 class="city-label">🇦🇪 Dubai, UAE</h2>
+
+    <div class="hotel-card" data-hotel-id="25" data-price="28000">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Burj Vista Tower Hotel, Dubai" />
+      <h3>Burj Vista Tower Hotel</h3>
+      <p>Unobstructed Burj Khalifa views and infinity pool luxury.</p>
+      <span>₹28,000/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="26" data-price="21500">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Palm Jumeirah Beach Resort, Dubai" />
+      <h3>Palm Jumeirah Beach Resort</h3>
+      <p>Private beach access on Dubai's iconic palm island.</p>
+      <span>₹21,500/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+    <div class="hotel-card" data-hotel-id="27" data-price="35000">
+      <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80" alt="Gold Souk Grand Suites, Dubai" />
+      <h3>Gold Souk Grand Suites</h3>
+      <p>Ultra-luxe suites near Dubai's legendary gold and spice souks.</p>
+      <span>₹35,000/night</span>
+      <a href="https://www.booking.com/"
+   target="_blank"
+   class="book-btn"
+   >
+
+   🌐 Book Officially
+
+</a>
+    </div>
+
+  </section>
+
+  <script>
+    const API = "http://localhost:5000/api";
+    let currentHotel = null;
+
+    /* ── Slide menu ── */
+    function toggleSlideMenu() {
+      const menu   = document.getElementById('slideMenu');
+      const toggle = document.getElementById('menuToggle');
+      const isOpen = menu.style.left === '0px';
+      menu.style.left = isOpen ? '-220px' : '0px';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const menu = document.getElementById('slideMenu');
+        if (menu.style.left === '0px') {
+          menu.style.left = '-220px';
+          const toggle = document.getElementById('menuToggle');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+          toggle.focus();
+        }
+        // Also close booking modal
+        closeModal();
+      }
+    });
+
+    /* ── Login status banner ── */
+    document.addEventListener('DOMContentLoaded', async () => {
+      const banner = document.getElementById('loginBanner');
+      try {
+        const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+        if (res.status === 401) {
+          banner.innerHTML = '<div style="background:#ffebee;color:#c62828;padding:10px;text-align:center;">Not logged in. <a href="sign.html" style="color:#c62828;font-weight:bold;">Login here</a> to book hotels.</div>';
+        } else if (res.ok) {
+          const data = await res.json();
+          banner.innerHTML = `<div style="background:#e8f5e9;color:#2e7d32;padding:10px;text-align:center;" role="status">✅ Welcome, ${data.name}! You can book hotels.</div>`;
+        }
+      } catch {
+        banner.innerHTML = '<div style="background:#fff3e0;color:#e65100;padding:10px;text-align:center;">⚠️ Backend server not running. Start app.py first.</div>';
+      }
+    });
+
+    /* ── Open booking modal ── */
+    async function openBookingModal(hotel) {
+      currentHotel = hotel;
+
+      // Check login first
+      try {
+        const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+        if (!res.ok) {
+          if (confirm('⚠️ You need to login first!\n\nClick OK to go to login page.')) {
+            window.location.href = 'sign.html';
+          }
+          return;
+        }
+      } catch {
+        alert('❌ Cannot connect to server. Make sure Flask is running (python app.py).');
+        return;
+      }
+
+      // Populate modal
+      document.getElementById('modalHotelName').textContent = hotel.name;
+      document.getElementById('modalPrice').textContent     = `₹${hotel.price_per_night.toLocaleString()} per night`;
+      document.getElementById('hotelId').value              = hotel.id;
+      document.getElementById('nightCount').textContent     = '0';
+      document.getElementById('totalPrice').textContent     = '0';
+      document.getElementById('bookingMessage').textContent = '';
+      document.getElementById('bookingMessage').className   = '';
+      document.getElementById('bookingForm').reset();
+
+      // Set min dates
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('checkIn').min  = today;
+      document.getElementById('checkOut').min = today;
+
+      // Show modal
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('open');
+      // Focus first input for keyboard users
+      setTimeout(() => document.getElementById('checkIn').focus(), 100);
+    }
+
+    /* ── Close modal ── */
+    function closeModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('open');
+    }
+    // Close on backdrop click
+    document.getElementById('bookingModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('bookingModal')) closeModal();
+    });
+
+    /* ── Calculate total ── */
+    function calculateTotal() {
+      if (!currentHotel) return;
+      const ci = new Date(document.getElementById('checkIn').value);
+      const co = new Date(document.getElementById('checkOut').value);
+      if (ci && co && co > ci) {
+        const nights = Math.ceil((co - ci) / (1000 * 60 * 60 * 24));
+        const total  = nights * currentHotel.price_per_night;
+        document.getElementById('nightCount').textContent = nights;
+        document.getElementById('totalPrice').textContent = total.toLocaleString();
+      }
+    }
+    document.getElementById('checkIn').addEventListener('change', () => {
+      // Auto-advance checkOut min
+      document.getElementById('checkOut').min = document.getElementById('checkIn').value;
+      calculateTotal();
+    });
+    document.getElementById('checkOut').addEventListener('change', calculateTotal);
+
+    /* ── Submit booking ── */
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const hotelId  = document.getElementById('hotelId').value;
+      const checkIn  = document.getElementById('checkIn').value;
+      const checkOut = document.getElementById('checkOut').value;
+      const guests   = document.getElementById('guests').value;
+
+      // Clear previous errors
+      document.getElementById('checkIn-err').style.display  = 'none';
+      document.getElementById('checkOut-err').style.display = 'none';
+      document.getElementById('checkIn').removeAttribute('aria-invalid');
+      document.getElementById('checkOut').removeAttribute('aria-invalid');
+
+      let hasError = false;
+      if (!checkIn) {
+        document.getElementById('checkIn-err').textContent = 'Please select a check-in date.';
+        document.getElementById('checkIn-err').style.display = 'block';
+        document.getElementById('checkIn').setAttribute('aria-invalid','true');
+        hasError = true;
+      }
+      if (!checkOut) {
+        document.getElementById('checkOut-err').textContent = 'Please select a check-out date.';
+        document.getElementById('checkOut-err').style.display = 'block';
+        document.getElementById('checkOut').setAttribute('aria-invalid','true');
+        hasError = true;
+      }
+      if (checkIn && checkOut && new Date(checkOut) <= new Date(checkIn)) {
+        document.getElementById('checkOut-err').textContent = 'Check-out must be after check-in.';
+        document.getElementById('checkOut-err').style.display = 'block';
+        document.getElementById('checkOut').setAttribute('aria-invalid','true');
+        hasError = true;
+      }
+      if (hasError) {
+        const firstInvalid = document.querySelector('#bookingForm [aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const btn = document.querySelector('.btn-confirm');
+      btn.disabled    = true;
+      btn.textContent = 'Confirming…';
+
+      try {
+        const res = await fetch(`${API}/bookings`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hotel_id:  parseInt(hotelId),
+            check_in:  checkIn,
+            check_out: checkOut,
+            guests:    parseInt(guests)
+          })
+        });
+        const data = await res.json();
+
+        const msgEl = document.getElementById('bookingMessage');
+        if (res.ok) {
+          msgEl.innerHTML  = `✅ Booking confirmed!<br>Total: ₹${data.total_price.toLocaleString()}<br>Booking ID: #${data.booking_id}`;
+          msgEl.style.cssText = 'color:#155724;background:#d4edda;padding:10px;border-radius:5px;margin-top:10px;';
+          setTimeout(() => { closeModal(); window.location.href = 'my-bookings.html'; }, 2000);
+        } else {
+          msgEl.textContent   = '❌ ' + (data.error || 'Booking failed');
+          msgEl.style.cssText = 'color:#721c24;background:#f8d7da;padding:10px;border-radius:5px;margin-top:10px;';
+        }
+      } catch {
+        const msgEl = document.getElementById('bookingMessage');
+        msgEl.textContent   = '❌ Server error. Is the backend running?';
+        msgEl.style.cssText = 'color:#721c24;background:#f8d7da;padding:10px;border-radius:5px;margin-top:10px;';
+      } finally {
+        btn.disabled    = false;
+        btn.textContent = 'Confirm Booking';
+      }
+    });
+  </script>
+
+</body>
+</html>

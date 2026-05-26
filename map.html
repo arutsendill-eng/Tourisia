@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport Options</title>
+  <link rel="stylesheet" href="style2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="glass-header">
+  <h1>🗺️ Plan Your Journey</h1>
+  <p>Compare and book buses, trains, flights & more — India & worldwide</p>
+</header>
+
+<!-- Slide Menu -->
+<div class="slide-menu-container">
+  <button class="slide-menu-btn" onclick="toggleSlideMenu()">☰</button>
+  <div id="slideMenu" class="slide-menu">
+    <b>
+      <a href="index.html">Home</a>
+      <a href="weather.html">Weather</a>
+      <a href="tools.html">Tools</a>
+      <a href="https://www.google.com/maps/@11.503042,77.286267,14.75z?entry=ttu&g_ep=EgoyMDI1MTExMi4wIKXMDSoASAFQAw%3D%3D">Map</a>
+      <a href="emergency.html">Emergency</a>
+      <a href="chat.html">AI</a>
+      <a href="sign.html">Log In</a>
+      
+    </b>
+  </div>
+</div>
+
+<style>
+:root {
+  --bg: #080f1a;
+  --surface: #0e1a2e;
+  --card: #111e33;
+  --border: rgba(255,255,255,0.08);
+  --accent: #00c6ff;
+  --accent2: #f97316;
+  --text: #e8edf5;
+  --muted: #8a9bb5;
+  font-family: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.glass-header {
+  background: linear-gradient(135deg, #0a1628 0%, #0d2444 100%);
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.glass-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% -20%, rgba(0,198,255,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+.glass-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #fff 0%, #00c6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.glass-header p { color: var(--muted); margin-top: 0.5rem; font-size: 1rem; }
+
+nav {
+  background: rgba(8,15,26,0.95);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+nav a:hover { color: var(--accent); background: rgba(0,198,255,0.08); }
+
+.slide-menu-container { position: fixed; top: 15px; left: 20px; z-index: 1000; }
+.slide-menu-btn {
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+.slide-menu-btn:hover { background: rgba(255,255,255,0.1); }
+.slide-menu {
+  position: fixed; top: 0; left: -220px; width: 200px; height: 100%;
+  background: rgba(10,20,40,0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+.slide-menu a {
+  display: block; padding: 13px 20px;
+  color: var(--muted); text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem; transition: all 0.2s;
+}
+.slide-menu a:hover { color: white; background: rgba(0,198,255,0.08); padding-left: 26px; }
+
+/* ── SEARCH SECTION ── */
+.search-section {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+.search-section h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #fff;
+}
+
+.mode-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.mode-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.55rem 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto auto;
+  gap: 0.75rem;
+  background: var(--card);
+  padding: 1.2rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+@media(max-width:700px) { .search-form { grid-template-columns: 1fr 1fr; } }
+
+.search-form input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-form input:focus { border-color: var(--accent); }
+.search-form input::placeholder { color: var(--muted); }
+
+.search-btn {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  color: white;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.search-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.search-btn:active { transform: translateY(0); }
+
+/* ── RESULTS ── */
+#results-area {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+}
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.result-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  transition: transform 0.2s, border-color 0.2s;
+  animation: fadeUp 0.35s ease both;
+}
+.result-card:hover { transform: translateY(-3px); border-color: rgba(0,198,255,0.3); }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.result-card .rc-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.result-card .rc-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: #fff; }
+.result-card .rc-desc { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0.8rem; line-height: 1.5; }
+.result-card .rc-book {
+  display: inline-block;
+  background: linear-gradient(135deg, #00c6ff22, #0072ff22);
+  border: 1px solid rgba(0,198,255,0.3);
+  color: var(--accent);
+  padding: 0.45rem 1rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.result-card .rc-book:hover { background: rgba(0,198,255,0.15); }
+.result-card .rc-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+.tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+.tag.india { background: rgba(249,115,22,0.15); color: #fb923c; }
+.tag.intl  { background: rgba(0,198,255,0.12); color: #38bdf8; }
+.tag.fast  { background: rgba(34,197,94,0.12); color: #4ade80; }
+
+/* ── TRANSPORT PROVIDERS GRID ── */
+.providers-section {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+.section-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.4rem; }
+
+.country-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.ctab {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.ctab:hover { color: white; border-color: rgba(255,255,255,0.2); }
+.ctab.active { background: var(--accent2); border-color: var(--accent2); color: #fff; font-weight: 600; }
+
+.providers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.provider-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.provider-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  border-color: rgba(0,198,255,0.25);
+}
+.provider-card .pc-icon { font-size: 2rem; }
+.provider-card .pc-name { font-family: 'Syne', sans-serif; font-weight: 700; color: #fff; font-size: 0.95rem; }
+.provider-card .pc-type { font-size: 0.75rem; color: var(--muted); }
+.provider-card .pc-country {
+  font-size: 0.7rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  align-self: flex-start;
+  font-weight: 600;
+}
+.pc-country.india { background: rgba(249,115,22,0.15); color: #fb923c; }
+.pc-country.intl  { background: rgba(0,198,255,0.12); color: #38bdf8; }
+.provider-card .pc-cta {
+  margin-top: auto;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── POPULAR ROUTES ── */
+.routes-section {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+}
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.8rem;
+}
+.route-pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.route-pill:hover { border-color: rgba(0,198,255,0.3); transform: translateX(4px); }
+.route-pill .rp-icon { font-size: 1.2rem; }
+.route-pill .rp-text { flex: 1; color: var(--text); }
+.route-pill .rp-time { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+/* spinner */
+.spinner {
+  width:28px;height:28px;border:3px solid rgba(255,255,255,0.1);
+  border-top-color:var(--accent);border-radius:50%;
+  animation:spin 0.7s linear infinite;margin:2rem auto;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+</style>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="Destinations.html">Destinations</a>
+  <a href="Hotels.html">Hotels</a>
+  <a href="map.html">Transport</a>
+  <a href="Contact.html">Contact</a>
+  
+</nav>
+
+<!-- ── SEARCH ── -->
+<section class="search-section">
+  <h2>🔍 Search Transport</h2>
+  <div class="mode-selector">
+    <button class="mode-btn active" data-mode="all">🌐 All</button>
+    <button class="mode-btn" data-mode="bus">🚌 Bus</button>
+    <button class="mode-btn" data-mode="train">🚆 Train</button>
+    <button class="mode-btn" data-mode="flight">✈️ Flight</button>
+    <button class="mode-btn" data-mode="taxi">🚖 Taxi/Cab</button>
+    <button class="mode-btn" data-mode="metro">🚇 Metro</button>
+    <button class="mode-btn" data-mode="ferry">⛴️ Ferry</button>
+  </div>
+  <div class="search-form">
+    <input type="text" id="fromCity" placeholder="From (city or station)" />
+    <input type="text" id="toCity" placeholder="To (city or station)" />
+    <input type="date" id="travelDate" />
+    <input type="number" id="passengers" placeholder="Passengers" min="1" max="20" value="1" style="width:110px;" />
+    <button class="search-btn" onclick="searchTransport()">Search →</button>
+  </div>
+</section>
+
+<div id="results-area"></div>
+
+<!-- ── PROVIDERS ── -->
+<section class="providers-section">
+  <div class="section-title">🎟️ Book Directly</div>
+  <div class="section-sub">Real booking platforms — click to open in a new tab</div>
+
+  <div class="country-tabs">
+    <button class="ctab active" onclick="filterProviders('all', this)">🌐 All</button>
+    <button class="ctab" onclick="filterProviders('india', this)">🇮🇳 India</button>
+    <button class="ctab" onclick="filterProviders('europe', this)">🇪🇺 Europe</button>
+    <button class="ctab" onclick="filterProviders('usa', this)">🇺🇸 USA</button>
+    <button class="ctab" onclick="filterProviders('asia', this)">🌏 Asia</button>
+    <button class="ctab" onclick="filterProviders('global', this)">🌍 Global</button>
+  </div>
+
+  <div class="providers-grid" id="providersGrid"></div>
+</section>
+
+<!-- ── POPULAR ROUTES ── -->
+<section class="routes-section">
+  <div class="section-title">⚡ Popular Routes</div>
+  <div class="section-sub">Tap a route to search instantly</div>
+  <div class="routes-grid" id="routesGrid"></div>
+</section>
+
+<script>
+function toggleSlideMenu() {
+  const menu = document.getElementById('slideMenu');
+  menu.style.left = menu.style.left === '0px' ? '-220px' : '0px';
+}
+
+// Set default date to today
+document.getElementById('travelDate').value = new Date().toISOString().split('T')[0];
+
+// Mode selector
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ── ALL PROVIDERS DATA ──
+const providers = [
+  // INDIA – Train
+  { icon:'🚆', name:'IRCTC', type:'Train Booking', country:'india', region:'india', url:'https://www.irctc.co.in', desc:'Official Indian Railways booking — all trains across India' },
+  { icon:'🚆', name:'RailYatri', type:'Train + Bus', country:'india', region:'india', url:'https://www.railyatri.in', desc:'Live train status, seat availability & bus booking' },
+  { icon:'🚆', name:'ixigo Trains', type:'Train Booking', country:'india', region:'india', url:'https://www.ixigo.com/trains', desc:'Train search, PNR status & live tracking' },
+  { icon:'🚆', name:'Trainman', type:'Train Booking', country:'india', region:'india', url:'https://www.trainman.in', desc:'Tatkal quota, seat prediction & train booking' },
+  // INDIA – Bus
+  { icon:'🚌', name:'redBus', type:'Bus Booking', country:'india', region:'india', url:'https://www.redbus.in', desc:'Largest bus network — 4000+ operators across India' },
+  { icon:'🚌', name:'AbhiBus', type:'Bus Booking', country:'india', region:'india', url:'https://www.abhibus.com', desc:'Bus tickets with live tracking & M-ticket support' },
+  { icon:'🚌', name:'MakeMyTrip Bus', type:'Bus Booking', country:'india', region:'india', url:'https://www.makemytrip.com/bus-tickets/', desc:'Bus + train combos with easy cancellation' },
+  // INDIA – Flight
+  { icon:'✈️', name:'MakeMyTrip', type:'Flight Booking', country:'india', region:'india', url:'https://www.makemytrip.com/flights/', desc:'India\'s leading travel portal for domestic & intl flights' },
+  { icon:'✈️', name:'EaseMyTrip', type:'Flight Booking', country:'india', region:'india', url:'https://www.easemytrip.com', desc:'Zero convenience fee flights — domestic & international' },
+  { icon:'✈️', name:'Yatra', type:'Flight Booking', country:'india', region:'india', url:'https://www.yatra.com/flights', desc:'Flight deals + holiday packages from India' },
+  { icon:'✈️', name:'Cleartrip', type:'Flight Booking', country:'india', region:'india', url:'https://www.cleartrip.com/flights', desc:'Clean UI, price calendar & flexible fare options' },
+  { icon:'✈️', name:'IndiGo', type:'Airline', country:'india', region:'india', url:'https://www.goindigo.in', desc:'India\'s largest airline — low-cost domestic & select intl' },
+  { icon:'✈️', name:'Air India', type:'Airline', country:'india', region:'india', url:'https://www.airindia.com', desc:'India\'s national carrier — widest international network' },
+  { icon:'✈️', name:'SpiceJet', type:'Airline', country:'india', region:'india', url:'https://www.spicejet.com', desc:'Budget airline — domestic routes and holiday packages' },
+  { icon:'✈️', name:'Vistara (Air India)', type:'Airline', country:'india', region:'india', url:'https://www.airindia.com', desc:'Premium full-service domestic flights (now merged with Air India)' },
+  // INDIA – Taxi/Cab
+  { icon:'🚖', name:'Ola', type:'Cab / Taxi', country:'india', region:'india', url:'https://www.olacabs.com', desc:'India\'s largest ride-hailing — cabs, autos & bikes' },
+  { icon:'🚖', name:'Uber India', type:'Cab / Taxi', country:'india', region:'india', url:'https://www.uber.com/in/en/', desc:'Uber rides across 100+ Indian cities' },
+  { icon:'🚖', name:'Rapido', type:'Bike / Auto', country:'india', region:'india', url:'https://rapido.bike', desc:'Bike taxis and auto-rickshaws — fastest last-mile' },
+  { icon:'🚖', name:'InDrive', type:'Cab / Taxi', country:'india', region:'india', url:'https://indrive.com/en/cities/india/', desc:'Negotiate your own fare — growing across Indian cities' },
+  // INDIA – Metro
+  { icon:'🚇', name:'Delhi Metro (DMRC)', type:'Metro', country:'india', region:'india', url:'https://www.delhimetrorail.com', desc:'Delhi Metro route planner, fare & smart card info' },
+  { icon:'🚇', name:'Mumbai Metro (MMRC)', type:'Metro', country:'india', region:'india', url:'https://mmrcl.com', desc:'Mumbai Metro Line 3 — BKC to Colaba' },
+  { icon:'🚇', name:'Namma Metro', type:'Metro', country:'india', region:'india', url:'https://bmrc.co.in', desc:'Bangalore Metro — Purple & Green lines' },
+  { icon:'🚇', name:'Chennai Metro', type:'Metro', country:'india', region:'india', url:'https://chennaimetrorail.org', desc:'Chennai Metro rail route & fare planner' },
+  { icon:'🚇', name:'Hyderabad Metro', type:'Metro', country:'india', region:'india', url:'https://ltmetro.com', desc:'L&T Hyderabad Metro — 3 corridors across the city' },
+  { icon:'🚇', name:'Kochi Metro', type:'Metro', country:'india', region:'india', url:'https://kochimetro.org', desc:'Kochi Metro — Aluva to Tripunithura corridor' },
+  // INDIA – Ferry
+  { icon:'⛴️', name:'Andaman Ferry', type:'Ferry', country:'india', region:'india', url:'https://and.nic.in/ferry.htm', desc:'Government ferry services between Andaman islands' },
+  { icon:'⛴️', name:'Kerala Water Transport', type:'Ferry', country:'india', region:'india', url:'https://keralashipping.in', desc:'Backwater ferries & boat services across Kerala' },
+  // EUROPE – Train
+  { icon:'🚆', name:'Eurail', type:'Train Pass', country:'intl', region:'europe', url:'https://www.eurail.com', desc:'Rail passes for 33 European countries — flexible travel' },
+  { icon:'🚆', name:'Trainline', type:'Train Booking', country:'intl', region:'europe', url:'https://www.thetrainline.com', desc:'Book trains & coaches across Europe in one place' },
+  { icon:'🚆', name:'Eurostar', type:'High-Speed Train', country:'intl', region:'europe', url:'https://www.eurostar.com', desc:'London ↔ Paris / Brussels / Amsterdam via Channel Tunnel' },
+  { icon:'🚆', name:'DB (Deutsche Bahn)', type:'Train', country:'intl', region:'europe', url:'https://www.bahn.com', desc:'Germany\'s national rail — Europe\'s largest network' },
+  { icon:'🚆', name:'SNCF (Ouigo)', type:'Train', country:'intl', region:'europe', url:'https://www.ouigo.com/en/', desc:'France\'s low-cost TGV high-speed trains' },
+  { icon:'🚆', name:'Trenitalia', type:'Train', country:'intl', region:'europe', url:'https://www.trenitalia.com/en.html', desc:'Italy\'s national rail — Frecciarossa high-speed trains' },
+  // EUROPE – Bus
+  { icon:'🚌', name:'FlixBus Europe', type:'Bus', country:'intl', region:'europe', url:'https://www.flixbus.com', desc:'Budget buses across 40+ European countries' },
+  { icon:'🚌', name:'BlaBlaCar Bus', type:'Bus', country:'intl', region:'europe', url:'https://www.blablacar.com', desc:'Intercity buses + carpooling across Europe' },
+  // EUROPE – Flight
+  { icon:'✈️', name:'Ryanair', type:'Budget Airline', country:'intl', region:'europe', url:'https://www.ryanair.com', desc:'Europe\'s largest low-cost airline — 240+ destinations' },
+  { icon:'✈️', name:'easyJet', type:'Budget Airline', country:'intl', region:'europe', url:'https://www.easyjet.com', desc:'Low-cost flights across Europe & North Africa' },
+  { icon:'✈️', name:'Wizz Air', type:'Budget Airline', country:'intl', region:'europe', url:'https://wizzair.com', desc:'Ultra-low-cost flights — strong in Eastern Europe' },
+  // USA
+  { icon:'✈️', name:'Southwest Airlines', type:'Airline', country:'intl', region:'usa', url:'https://www.southwest.com', desc:'No baggage fees — widest domestic US network' },
+  { icon:'✈️', name:'Delta Airlines', type:'Airline', country:'intl', region:'usa', url:'https://www.delta.com', desc:'US\'s largest airline by passengers — global network' },
+  { icon:'🚆', name:'Amtrak', type:'Train', country:'intl', region:'usa', url:'https://www.amtrak.com', desc:'USA\'s national rail — coast to coast scenic routes' },
+  { icon:'🚌', name:'Greyhound', type:'Bus', country:'intl', region:'usa', url:'https://www.greyhound.com', desc:'America\'s largest intercity bus network' },
+  { icon:'🚌', name:'FlixBus USA', type:'Bus', country:'intl', region:'usa', url:'https://www.flixbus.com/bus/usa', desc:'Affordable intercity bus — 80+ US cities' },
+  { icon:'🚖', name:'Uber USA', type:'Cab', country:'intl', region:'usa', url:'https://www.uber.com', desc:'Ride-hailing across 700+ US cities' },
+  { icon:'🚖', name:'Lyft', type:'Cab', country:'intl', region:'usa', url:'https://www.lyft.com', desc:'Uber\'s main competitor — available in 600+ cities' },
+  // ASIA
+  { icon:'🚆', name:'JR Pass (Japan)', type:'Rail Pass', country:'intl', region:'asia', url:'https://www.jrpass.com', desc:'Unlimited Shinkansen & JR trains across Japan' },
+  { icon:'🚆', name:'KTX (Korea)', type:'High-Speed Train', country:'intl', region:'asia', url:'https://www.letskorail.com', desc:'Korea Train Express — Seoul to Busan in 2.5 hrs' },
+  { icon:'🚌', name:'KKday', type:'Tours & Transport', country:'intl', region:'asia', url:'https://www.kkday.com', desc:'Asia-focused transport & tours — 12 countries' },
+  { icon:'🚖', name:'Grab', type:'Super App', country:'intl', region:'asia', url:'https://www.grab.com', desc:'Southeast Asia\'s ride-hailing & delivery super app' },
+  { icon:'🚖', name:'DiDi', type:'Cab', country:'intl', region:'asia', url:'https://www.didiglobal.com', desc:'China & international ride-hailing platform' },
+  { icon:'✈️', name:'AirAsia', type:'Budget Airline', country:'intl', region:'asia', url:'https://www.airasia.com', desc:'Asia\'s largest low-cost carrier — 165+ destinations' },
+  { icon:'✈️', name:'Scoot', type:'Budget Airline', country:'intl', region:'asia', url:'https://www.flyscoot.com', desc:'Singapore Airlines\' budget arm — Asia & beyond' },
+  // GLOBAL
+  { icon:'✈️', name:'Google Flights', type:'Flight Search', country:'intl', region:'global', url:'https://www.google.com/flights', desc:'Best price calendar & price tracking for any flight' },
+  { icon:'✈️', name:'Skyscanner', type:'Flight + Bus + Car', country:'intl', region:'global', url:'https://www.skyscanner.com', desc:'Compare flights, hotels & car hire globally' },
+  { icon:'✈️', name:'Kayak', type:'Flight Search', country:'intl', region:'global', url:'https://www.kayak.com', desc:'Hacker fares & price forecasts for global flights' },
+  { icon:'✈️', name:'Expedia', type:'Full Travel', country:'intl', region:'global', url:'https://www.expedia.com', desc:'Flights + hotels + cars + activities bundled deals' },
+  { icon:'🚌', name:'Busbud', type:'Bus (Global)', country:'intl', region:'global', url:'https://www.busbud.com', desc:'Search & book buses in 80+ countries worldwide' },
+  { icon:'🚆', name:'Rome2Rio', type:'Multi-modal', country:'intl', region:'global', url:'https://www.rome2rio.com', desc:'Find every way to get from A to B — worldwide' },
+  { icon:'🚖', name:'Bolt', type:'Cab', country:'intl', region:'global', url:'https://bolt.eu', desc:'Affordable ride-hailing in 45+ countries globally' },
+];
+
+// ── ALL POPULAR ROUTES ──
+const popularRoutes = [
+  // India
+  { icon:'🚆', from:'Delhi', to:'Agra', time:'2 hrs', mode:'train', region:'india' },
+  { icon:'🚆', from:'Mumbai', to:'Pune', time:'3 hrs', mode:'train', region:'india' },
+  { icon:'🚆', from:'Chennai', to:'Bangalore', time:'5 hrs', mode:'train', region:'india' },
+  { icon:'🚌', from:'Chennai', to:'Pondicherry', time:'3.5 hrs', mode:'bus', region:'india' },
+  { icon:'🚌', from:'Bangalore', to:'Goa', time:'9 hrs', mode:'bus', region:'india' },
+  { icon:'✈️', from:'Delhi', to:'Mumbai', time:'2 hrs', mode:'flight', region:'india' },
+  { icon:'✈️', from:'Bangalore', to:'Chennai', time:'1 hr', mode:'flight', region:'india' },
+  { icon:'✈️', from:'Mumbai', to:'Goa', time:'1 hr', mode:'flight', region:'india' },
+  { icon:'🚇', from:'Rajiv Chowk', to:'Airport', time:'45 min', mode:'metro', region:'india' },
+  { icon:'🚆', from:'Kolkata', to:'Darjeeling', time:'8 hrs', mode:'train', region:'india' },
+  // International
+  { icon:'🚆', from:'London', to:'Paris', time:'2.5 hrs', mode:'train', region:'europe' },
+  { icon:'🚆', from:'Tokyo', to:'Osaka', time:'2.5 hrs', mode:'train', region:'asia' },
+  { icon:'✈️', from:'New York', to:'Los Angeles', time:'5.5 hrs', mode:'flight', region:'usa' },
+  { icon:'🚆', from:'Paris', to:'Amsterdam', time:'3.5 hrs', mode:'train', region:'europe' },
+  { icon:'🚌', from:'London', to:'Edinburgh', time:'9 hrs', mode:'bus', region:'europe' },
+  { icon:'✈️', from:'Singapore', to:'Bangkok', time:'2.5 hrs', mode:'flight', region:'asia' },
+  { icon:'🚆', from:'Seoul', to:'Busan', time:'2.5 hrs', mode:'train', region:'asia' },
+  { icon:'✈️', from:'Dubai', to:'Mumbai', time:'3 hrs', mode:'flight', region:'global' },
+];
+
+let currentRegion = 'all';
+
+function renderProviders(region) {
+  const grid = document.getElementById('providersGrid');
+  const filtered = region === 'all' ? providers : providers.filter(p => p.region === region);
+  grid.innerHTML = filtered.map((p, i) => `
+    <a href="${p.url}" target="_blank" class="provider-card" style="animation-delay:${i*0.04}s">
+      <div class="pc-icon">${p.icon}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-type">${p.type}</div>
+      <span class="pc-country ${p.country === 'india' ? 'india' : 'intl'}">${p.country === 'india' ? '🇮🇳 India' : '🌐 International'}</span>
+      <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;flex:1;">${p.desc}</div>
+      <div class="pc-cta">Book Now →</div>
+    </a>
+  `).join('');
+}
+
+function renderRoutes() {
+  const grid = document.getElementById('routesGrid');
+  grid.innerHTML = popularRoutes.map(r => `
+    <div class="route-pill" onclick="quickSearch('${r.from}','${r.to}','${r.mode}')">
+      <span class="rp-icon">${r.icon}</span>
+      <span class="rp-text"><strong>${r.from}</strong> → <strong>${r.to}</strong></span>
+      <span class="rp-time">~${r.time}</span>
+    </div>
+  `).join('');
+}
+
+function filterProviders(region, el) {
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentRegion = region;
+  renderProviders(region);
+}
+
+function quickSearch(from, to, mode) {
+  document.getElementById('fromCity').value = from;
+  document.getElementById('toCity').value = to;
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode || b.dataset.mode === 'all');
+  });
+  searchTransport();
+  document.querySelector('.search-section').scrollIntoView({ behavior:'smooth' });
+}
+
+function searchTransport() {
+  const from = document.getElementById('fromCity').value.trim();
+  const to   = document.getElementById('toCity').value.trim();
+  const activeMode = document.querySelector('.mode-btn.active')?.dataset.mode || 'all';
+  const area = document.getElementById('results-area');
+
+  if (!from || !to) {
+    area.innerHTML = `<div style="text-align:center;padding:1.5rem;color:#f87171;font-size:0.9rem;">⚠️ Please enter both From and To cities.</div>`;
+    return;
+  }
+
+  area.innerHTML = `<div style="max-width:900px;margin:0 auto;padding:0 1.5rem;"><div class="spinner"></div></div>`;
+
+  // Filter providers by mode & build relevant booking links
+  const modeMap = { bus:'bus', train:'train', flight:'flight', taxi:'taxi', metro:'metro', ferry:'ferry' };
+  const modeKeywords = {
+    bus: ['bus','bus booking','bus + bus'], train: ['train','train booking','rail','high-speed train','rail pass'],
+    flight: ['flight booking','budget airline','airline','full travel','flight search'],
+    taxi: ['cab','taxi','cab / taxi','super app','bike / auto'],
+    metro: ['metro'], ferry: ['ferry'], all: null
+  };
+
+  const isIndia = ['delhi','mumbai','bangalore','chennai','hyderabad','kolkata','pune','ahmedabad',
+    'jaipur','lucknow','surat','kochi','agra','goa','varanasi','amritsar','pondicherry',
+    'coimbatore','madurai','trichy','vijayawada','visakhapatnam','nagpur','indore','bhopal',
+    'chandigarh','patna','ranchi','bhubaneswar','guwahati','shimla','manali','ooty',
+    'tirupati','mysore','hubli','mangalore','tiruchirappalli'].some(c =>
+      from.toLowerCase().includes(c) || to.toLowerCase().includes(c));
+
+  const keyword = modeKeywords[activeMode];
+  let matched = providers.filter(p => {
+    if (isIndia && p.region === 'global') return false;
+    if (!isIndia && p.region === 'india') return false;
+    if (!keyword) return true;
+    return keyword.some(k => p.type.toLowerCase().includes(k));
+  });
+
+  // Fallback: show all global if nothing matched
+  if (!matched.length) matched = providers.filter(p => p.region === 'global');
+
+  setTimeout(() => {
+    area.innerHTML = `
+      <div style="max-width:900px;margin:0 auto 2rem;padding:0 1.5rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.8rem;">
+          Results: <span style="color:var(--accent)">${from}</span> → <span style="color:var(--accent)">${to}</span>
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:400;margin-left:0.5rem;">(${matched.length} options)</span>
+        </div>
+        <div class="results-grid">
+          ${matched.slice(0, 9).map((p, i) => `
+            <div class="result-card" style="animation-delay:${i*0.06}s">
+              <div class="rc-icon">${p.icon}</div>
+              <div class="rc-tags">
+                <span class="tag ${p.region === 'india' ? 'india' : 'intl'}">${p.region === 'india' ? '🇮🇳 India' : '🌐 Intl'}</span>
+                <span class="tag">${p.type}</span>
+              </div>
+              <div class="rc-name">${p.name}</div>
+              <div class="rc-desc">${p.desc}</div>
+              <a href="${p.url}" target="_blank" class="rc-book">Book on ${p.name} →</a>
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:1rem;text-align:center;">
+          <a href="https://www.rome2rio.com/map/${encodeURIComponent(from)}/${encodeURIComponent(to)}" 
+            target="_blank"
+            style="display:inline-block;padding:0.6rem 1.4rem;border-radius:9px;
+            background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);
+            color:#fb923c;font-size:0.85rem;font-weight:600;text-decoration:none;">
+            🗺️ See all ways from ${from} → ${to} on Rome2Rio
+          </a>
+        </div>
+      </div>`;
+  }, 600);
+}
+
+// Init
+renderProviders('all');
+renderRoutes();
+</script>
+
+</body>
+</html>

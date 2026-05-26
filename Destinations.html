@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Destinations</title>
+  <link rel="stylesheet" href="style2.css" >
+</head>
+<body>
+  <header class="glass-header">
+    <h1>🌏 Explore Magical Destinations</h1>
+    <p>Find your next adventure, from serene beaches to vibrant cities.</p>
+  </header>
+   <div class="slide-menu-container">
+  <button class="slide-menu-btn" onclick="toggleSlideMenu()">☰</button>
+  <div id="slideMenu" class="slide-menu">
+    <b><a href="index.html">Home</a>
+    <a href="weather.html">weather</a>
+    <a href="tools.html">tools</a>
+    <a href="https://www.google.com/maps/@11.503042,77.286267,14.75z?entry=ttu&g_ep=EgoyMDI1MTExMi4wIKXMDSoASAFQAw%3D%3D">map</a>
+    <a href="emergency.html">emergency</a>
+    <a href="chat.html">AI</a>
+    <a href="sign.html">log in</a></b>
+  </div>
+</div>
+<style>
+  .slide-menu-container {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.slide-menu-btn {
+  background: transparent;
+  color: black;
+  border: 2px solid white;
+  padding: 10px 16px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  transition: background 0.3s ease;
+  border: none;
+}
+
+.slide-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.slide-menu {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 200px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+.slide-menu a {
+  display: block;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.slide-menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+</style>
+<script>
+  function toggleSlideMenu() {
+  const menu = document.getElementById('slideMenu');
+  menu.style.left = menu.style.left === '0px' ? '-220px' : '0px';
+}
+</script>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Destinations.html">Destinations</a>
+    <a href="Hotels.html">Hotels</a>
+    <a href="map.html">Transport</a>
+    <a href="Contact.html">Contact</a>
+   
+  </nav>
+<a href=""></a>
+  <section class="destination-grid">
+    <div class="card" onclick="showPlaces('Paris', 'France', 'parise.jpeg')" style="cursor:pointer;">
+      <img src="parise.jpeg" alt="Paris" />
+      <h2>Paris</h2>
+      <p>Romance, art, and timeless charm.</p>
+    </div>
+    <div class="card" onclick="showPlaces('Bali', 'Indonesia', 'OIP.webp')" style="cursor:pointer;">
+      <img src="OIP.webp" alt="Bali" />
+      <h2>Bali</h2>
+      <p>Tranquil temples and tropical bliss.</p>
+    </div>
+    <div class="card" onclick="showPlaces('Kyoto', 'Japan', 'Kinkakuji.webp')" style="cursor:pointer;">
+      <img src="Kinkakuji.webp" alt="Kyoto" />
+      <h2>Kyoto</h2>
+      <p>Zen gardens and ancient traditions.</p>
+    </div>
+  </section>
+
+  <section class="destination-grid">
+   <div class="card" onclick="showPlaces('Rome', 'Italy', 'GettyImages-177303568.webp')" style="cursor:pointer;">
+  <img src="GettyImages-177303568.webp" alt="Rome" />
+  <h2>Rome</h2>
+  <p>Ancient ruins and timeless elegance.</p>
+  </div>
+
+  <div class="card" onclick="showPlaces('Dubai', 'UAE', 'dubai.webp')" style="cursor:pointer;">
+  <img src="dubai.webp" alt="Dubai" />
+  <h2>Dubai</h2>
+  <p>Sky-high luxury in the desert sands.</p>
+  </div>
+
+<div class="card" onclick="showPlaces('Rio de Janeiro', 'Brazil', 'R.jpeg')" style="cursor:pointer;">
+  <img src="R.jpeg" alt="Rio de Janeiro" />
+  <h2>Rio de Janeiro</h2>
+  <p>Beaches, samba, and breathtaking views.</p>
+</div>
+  </section>
+
+  <section class="destination-grid">
+    <div class="card" onclick="showPlaces('Cape Town', 'South Africa', 'cape town.jpeg')" style="cursor:pointer;">
+      <img src="cape town.jpeg" alt="Paris" />
+      <h2>Cape Town</h2>
+      <p>Coastal beauty meets mountain majesty</p>
+    </div>
+    <div class="card" onclick="showPlaces('New York', 'USA', 'new-york-4756152_1280.jpg')" style="cursor:pointer;">
+      <img src="new-york-4756152_1280.jpg" alt="Bali" />
+      <h2>New York</h2>
+      <p>The city that never sleeps.</p>
+    </div>
+    <div class="card" onclick="showPlaces('Sydney', 'Australia', 'syd.jpeg')" style="cursor:pointer;">
+      <img src="syd.jpeg" alt="Kyoto" />
+      <h2>Sydney</h2>
+      <p>Harbor views and iconic landmarks.</p>
+    </div>
+  </section>
+
+
+<!-- ── PLACES MODAL ── -->
+<!-- ── PLACES MODAL ── -->
+<div id="places-overlay" style="
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:1rem;">
+  <div id="places-modal" style="
+    background:linear-gradient(135deg,#0f4d5c 0%,#0a3040 100%);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:18px; width:100%; max-width:500px;
+    max-height:88vh; overflow-y:auto; position:relative;
+    box-shadow:0 32px 80px rgba(0,0,0,0.6);">
+    <!-- hero image -->
+    <div style="position:relative; height:190px; overflow:hidden; border-radius:18px 18px 0 0; flex-shrink:0;">
+      <img id="modal-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,48,64,1) 0%,rgba(0,0,0,0.1) 60%);"></div>
+      <h2 id="modal-title" style="position:absolute;bottom:1rem;left:1.3rem;color:#fff;font-size:1.7rem;margin:0;text-shadow:0 2px 8px rgba(0,0,0,0.5);"></h2>
+      <button onclick="closePlaces()" style="
+        position:absolute;top:0.8rem;right:0.8rem;
+        background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.25);color:#fff;
+        width:34px;height:34px;border-radius:50%;font-size:1rem;
+        cursor:pointer;line-height:1;">✕</button>
+    </div>
+    <!-- body -->
+    <div id="modal-body" style="padding:1.2rem 1.3rem 1.6rem;"></div>
+  </div>
+</div>
+
+<style>
+  #places-modal::-webkit-scrollbar { width: 4px; }
+  #places-modal::-webkit-scrollbar-track { background: transparent; }
+  #places-modal::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius:4px; }
+
+  @keyframes popIn {
+    from { transform: scale(0.94) translateY(24px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .p-row {
+    display: flex; gap: 0.85rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    animation: popIn 0.35s ease both;
+  }
+  .p-row:last-child { border-bottom: none; }
+  .p-num {
+    min-width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.82rem; color: #7ee8fa;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .p-name { font-weight: 700; font-size: 0.98rem; color: #ffffff; margin-bottom: 0.25rem; }
+  .p-desc { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .p-tip  { font-size: 0.76rem; color: #7ee8fa; margin-top: 0.3rem; }
+</style>
+
+<script>
+  let _currentCity = '', _currentCountry = '';
+
+  function showPlaces(city, country, img) {
+    _currentCity = city;
+    _currentCountry = country;
+    document.getElementById('modal-title').textContent = city;
+    document.getElementById('modal-img').src = img;
+    document.getElementById('modal-body').innerHTML = `
+      <div style="text-align:center;padding:2.5rem 1rem;color:rgba(255,255,255,0.6);">
+        <div style="width:34px;height:34px;border:3px solid rgba(255,255,255,0.1);
+          border-top-color:#7ee8fa;border-radius:50%;
+          animation:spin 0.75s linear infinite;margin:0 auto 1rem;"></div>
+        Loading famous places in <strong style="color:#fff">${city}</strong>…
+      </div>`;
+    const ov = document.getElementById('places-overlay');
+    ov.style.display = 'flex';
+    document.getElementById('places-modal').style.animation = 'popIn 0.3s ease';
+    document.body.style.overflow = 'hidden';
+    fetchPlaces(city, country);
+  }
+
+  function closePlaces() {
+    document.getElementById('places-overlay').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('places-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closePlaces();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlaces(); });
+
+  async function fetchPlaces(city, country) {
+
+const destinationData = {
+
+  "Paris": [
+    {
+      name:"Eiffel Tower",
+      desc:"The iconic symbol of France with breathtaking city views.",
+      tip:"Visit at night for sparkling lights."
+    },
+    {
+      name:"Louvre Museum",
+      desc:"World-famous museum housing the Mona Lisa.",
+      tip:"Book tickets online to avoid queues."
+    },
+    {
+      name:"Notre-Dame Cathedral",
+      desc:"Historic Gothic cathedral in central Paris.",
+      tip:"Best viewed during sunset."
+    },
+    {
+      name:"Champs-Élysées",
+      desc:"Luxury shopping street with cafes and theaters.",
+      tip:"Perfect for evening walks."
+    },
+    {
+      name:"Montmartre",
+      desc:"Artistic hilltop district with stunning city views.",
+      tip:"Try local French cafés."
+    },
+    {
+      name:"Seine River Cruise",
+      desc:"Romantic boat rides through Paris landmarks.",
+      tip:"Night cruises are the best."
+    },
+    {
+      name:"Arc de Triomphe",
+      desc:"Historic monument honoring French soldiers.",
+      tip:"Climb to the top for panoramic views."
+    }
+  ],
+
+  "Kyoto": [
+    {
+      name:"Kinkaku-ji Temple",
+      desc:"Golden Zen temple surrounded by beautiful gardens.",
+      tip:"Morning visits are less crowded."
+    },
+    {
+      name:"Fushimi Inari Shrine",
+      desc:"Famous shrine with thousands of red torii gates.",
+      tip:"Visit early morning for photos."
+    },
+    {
+      name:"Arashiyama Bamboo Forest",
+      desc:"Peaceful bamboo pathways and scenic beauty.",
+      tip:"Best during sunrise."
+    },
+    {
+      name:"Gion District",
+      desc:"Traditional geisha district with historic streets.",
+      tip:"Wear traditional kimono for photos."
+    },
+    {
+      name:"Nijo Castle",
+      desc:"Historic castle of the Tokugawa shoguns.",
+      tip:"Explore the nightingale floors."
+    },
+    {
+      name:"Kiyomizu-dera",
+      desc:"Ancient temple with panoramic Kyoto views.",
+      tip:"Cherry blossom season is magical."
+    },
+    {
+      name:"Philosopher’s Path",
+      desc:"Scenic walking trail beside cherry trees.",
+      tip:"Ideal during spring."
+    }
+  ],
+
+  "Bali": [
+    {
+      name:"Uluwatu Temple",
+      desc:"Clifftop temple overlooking the Indian Ocean.",
+      tip:"Watch the sunset dance show."
+    },
+    {
+      name:"Tegallalang Rice Terrace",
+      desc:"Beautiful green rice terraces in Ubud.",
+      tip:"Visit in the morning."
+    },
+    {
+      name:"Mount Batur",
+      desc:"Active volcano with sunrise trekking.",
+      tip:"Carry warm clothes."
+    },
+    {
+      name:"Seminyak Beach",
+      desc:"Luxury beach destination with nightlife.",
+      tip:"Best for sunset cafes."
+    },
+    {
+      name:"Tanah Lot Temple",
+      desc:"Sea temple famous for sunsets.",
+      tip:"Avoid peak evening crowds."
+    },
+    {
+      name:"Ubud Monkey Forest",
+      desc:"Forest sanctuary with playful monkeys.",
+      tip:"Keep valuables safe."
+    },
+    {
+      name:"Nusa Penida",
+      desc:"Island paradise with crystal-clear waters.",
+      tip:"Ideal for snorkeling."
+    }
+  ],
+  "Rome": [
+{
+name:"Colosseum",
+desc:"Ancient Roman gladiator arena and iconic landmark.",
+tip:"Visit early morning to avoid crowds."
+},
+{
+name:"Trevi Fountain",
+desc:"Famous fountain where tourists toss coins.",
+tip:"Visit at night for beautiful lights."
+},
+{
+name:"Pantheon",
+desc:"Historic Roman temple with stunning architecture.",
+tip:"Look at the massive dome ceiling."
+},
+{
+name:"Roman Forum",
+desc:"Ancient ruins of Roman civilization.",
+tip:"Wear comfortable walking shoes."
+},
+{
+name:"Vatican Museums",
+desc:"Home of the Sistine Chapel and priceless art.",
+tip:"Book tickets online."
+},
+{
+name:"Spanish Steps",
+desc:"Popular tourist staircase in central Rome.",
+tip:"Best during sunset."
+},
+{
+name:"Piazza Navona",
+desc:"Beautiful square filled with fountains and cafes.",
+tip:"Try authentic Italian gelato nearby."
+}
+],
+
+"Dubai": [
+{
+name:"Burj Khalifa",
+desc:"Tallest building in the world with amazing views.",
+tip:"Visit during sunset hours."
+},
+{
+name:"Dubai Mall",
+desc:"Luxury shopping and entertainment destination.",
+tip:"Watch the Dubai Fountain show."
+},
+{
+name:"Palm Jumeirah",
+desc:"Artificial island with luxury resorts.",
+tip:"Ride the monorail for scenic views."
+},
+{
+name:"Dubai Marina",
+desc:"Modern waterfront district with skyscrapers.",
+tip:"Best explored at night."
+},
+{
+name:"Desert Safari",
+desc:"Adventure rides and desert camping experience.",
+tip:"Carry sunglasses and water."
+},
+{
+name:"Museum of the Future",
+desc:"Futuristic museum showcasing innovation.",
+tip:"Book tickets in advance."
+},
+{
+name:"Jumeirah Beach",
+desc:"Beautiful beach with Burj Al Arab views.",
+tip:"Perfect during winter months."
+}
+],
+
+"Rio de Janeiro": [
+{
+name:"Christ the Redeemer",
+desc:"Massive statue overlooking Rio city.",
+tip:"Visit early morning for clear views."
+},
+{
+name:"Copacabana Beach",
+desc:"World-famous beach with vibrant atmosphere.",
+tip:"Try local Brazilian snacks."
+},
+{
+name:"Sugarloaf Mountain",
+desc:"Mountain peak with cable car rides.",
+tip:"Sunset views are breathtaking."
+},
+{
+name:"Ipanema Beach",
+desc:"Popular beach known for music and nightlife.",
+tip:"Great place for evening walks."
+},
+{
+name:"Tijuca National Park",
+desc:"Largest urban rainforest in the world.",
+tip:"Wear comfortable trekking shoes."
+},
+{
+name:"Maracanã Stadium",
+desc:"Historic football stadium in Brazil.",
+tip:"Watch a live football match."
+},
+{
+name:"Selarón Steps",
+desc:"Colorful mosaic staircase artwork.",
+tip:"Best for photography."
+}
+],
+
+"Cape Town": [
+{
+name:"Table Mountain",
+desc:"Iconic flat-topped mountain with panoramic views.",
+tip:"Use cable car for easy access."
+},
+{
+name:"Cape Point",
+desc:"Scenic coastal cliffs and ocean views.",
+tip:"Carry a light jacket."
+},
+{
+name:"Boulders Beach",
+desc:"Beach famous for African penguins.",
+tip:"Visit during morning hours."
+},
+{
+name:"V&A Waterfront",
+desc:"Popular shopping and entertainment district.",
+tip:"Ideal for sunset dining."
+},
+{
+name:"Robben Island",
+desc:"Historic island where Nelson Mandela was imprisoned.",
+tip:"Book ferry tickets early."
+},
+{
+name:"Kirstenbosch Gardens",
+desc:"Beautiful botanical gardens near mountains.",
+tip:"Perfect for nature photography."
+},
+{
+name:"Chapman's Peak Drive",
+desc:"One of the world's most scenic coastal roads.",
+tip:"Best during sunset."
+}
+],
+
+"New York": [
+{
+name:"Times Square",
+desc:"Bright lights and iconic entertainment center.",
+tip:"Visit during nighttime."
+},
+{
+name:"Central Park",
+desc:"Massive urban park in Manhattan.",
+tip:"Rent a bicycle to explore."
+},
+{
+name:"Statue of Liberty",
+desc:"Historic symbol of freedom in America.",
+tip:"Book ferry tickets online."
+},
+{
+name:"Brooklyn Bridge",
+desc:"Famous bridge with skyline views.",
+tip:"Walk during sunrise."
+},
+{
+name:"Empire State Building",
+desc:"Classic skyscraper with observatory deck.",
+tip:"Night views are amazing."
+},
+{
+name:"Fifth Avenue",
+desc:"Luxury shopping street in Manhattan.",
+tip:"Great for window shopping."
+},
+{
+name:"Broadway",
+desc:"World-famous theater district.",
+tip:"Watch a live musical show."
+}
+],
+
+"Sydney": [
+{
+name:"Sydney Opera House",
+desc:"Iconic performing arts center near the harbor.",
+tip:"Best photographed during sunset."
+},
+{
+name:"Sydney Harbour Bridge",
+desc:"Famous bridge with climbing experience.",
+tip:"Try the bridge climb adventure."
+},
+{
+name:"Bondi Beach",
+desc:"Popular beach for surfing and relaxation.",
+tip:"Visit early morning."
+},
+{
+name:"Darling Harbour",
+desc:"Entertainment and dining waterfront district.",
+tip:"Perfect for family visits."
+},
+{
+name:"Taronga Zoo",
+desc:"Zoo with views of Sydney Harbour.",
+tip:"Take the ferry route."
+},
+{
+name:"Blue Mountains",
+desc:"Scenic mountain region near Sydney.",
+tip:"Ideal for hiking lovers."
+},
+{
+name:"Royal Botanic Garden",
+desc:"Beautiful gardens beside the harbor.",
+tip:"Relax during evening walks."
+}
+],
+
+};
+
+try {
+
+const places = destinationData[city];
+
+if(!places){
+  throw new Error("Destination data not available.");
+}
+
+setTimeout(()=>{
+  renderPlaces(city,country,places);
+},500);
+
+} catch(err){
+
+document.getElementById('modal-body').innerHTML = `
+<div style="text-align:center;padding:2rem;color:#f87171;">
+⚠️ Could not load places.
+<br><br>
+${err.message}
+</div>
+`;
+
+}
+} 
+
+  function renderPlaces(city, country, places) {
+    const rows = places.map((p, i) => `
+      <div class="p-row" style="animation-delay:${i * 0.06}s">
+        <div class="p-num">${i + 1}</div>
+        <div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-desc">${p.desc}</div>
+          ${p.tip ? `<div class="p-tip">💡 ${p.tip}</div>` : ''}
+        </div>
+      </div>`).join('');
+
+    const q = encodeURIComponent(`famous places in ${city} ${country}`);
+    document.getElementById('modal-body').innerHTML = `
+      ${rows}
+      <div style="margin-top:1.3rem;text-align:center;">
+        <a href="https://www.google.com/maps/search/${q}" target="_blank" style="
+          display:inline-block;padding:0.55rem 1.3rem;border-radius:10px;
+          background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);
+          color:#7ee8fa;font-size:0.83rem;text-decoration:none;">
+          🗺 Open in Google Maps
+        </a>
+      </div>`;
+  }
+</script>
+</body>
+</html>
+
